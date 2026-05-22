@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Dashboard</title>
+    <style>
+        body { background-color: #000; color: #fff; font-family: Arial; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .box { border: 1px solid #7696b2; padding: 40px; width: 350px; background: #0a0a0a; border-radius: 12px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #1a1a1a; border: 1px solid #333; color: #fff; }
+        button { width: 100%; padding: 12px; background: #7696b2; color: #000; border: none; font-weight: bold; cursor: pointer; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2 style="text-align:center; margin-bottom:20px;">Sign Up</h2>
+        <form id="regForm">
+            <input type="text" id="rUser" placeholder="Buat Username Baru" required>
+            <input type="password" id="rPass" placeholder="Buat Password Baru" required>
+            <button type="submit">Daftar Akun</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById("regForm").addEventListener("submit", function(e){
+            e.preventDefault();
+            localStorage.setItem("user", document.getElementById("rUser").value);
+            localStorage.setItem("pass", document.getElementById("rPass").value);
+            alert("Pendaftaran berhasil!");
+            window.location.href = "signin.html";
+        });
+    </script>
+</body>
+</html>

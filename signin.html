@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign In - Dashboard</title>
+    <style>
+        body { background-color: #000; color: #fff; font-family: Arial; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .box { border: 1px solid #7696b2; padding: 40px; width: 350px; background: #0a0a0a; border-radius: 12px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #1a1a1a; border: 1px solid #333; color: #fff; }
+        button { width: 100%; padding: 12px; background: #7696b2; color: #000; border: none; font-weight: bold; cursor: pointer; border-radius: 6px; }
+        a { color: #7696b2; text-decoration: none; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2 style="text-align:center; margin-bottom:20px;">Sign In</h2>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Username (Default: pandu)" required>
+            <input type="password" id="password" placeholder="Password (Default: admin123)" required>
+            <button type="submit">Sign In</button>
+        </form>
+        <p style="text-align:center; margin-top:15px;"><a href="signup.html">Buat Akun Baru</a></p>
+    </div>
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(e){
+            e.preventDefault();
+            const u = document.getElementById("username").value;
+            const p = document.getElementById("password").value;
+            if((u === "pandu" && p === "admin123") || (u === localStorage.getItem("user") && p === localStorage.getItem("pass"))){
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("currentUser", u);
+                window.location.href = "index.html";
+            } else { alert("Kredensial salah!"); }
+        });
+    </script>
+</body>
+</html>
